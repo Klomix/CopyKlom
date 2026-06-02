@@ -8,10 +8,11 @@ Go to **[Releases](https://github.com/Klomix/CopyKlom/releases)** and download `
 
 ## Run
 
-\`\`\`bash
+```bash
 chmod +x CopyKlom-*.AppImage
 ./CopyKlom-*.AppImage
-\`\`\`
+```
+
 
 ## Features
 
@@ -25,15 +26,15 @@ chmod +x CopyKlom-*.AppImage
 - Emergency stop button
 
 ## Build from Source
-
-\`\`\`bash
+```bash
 git clone https://github.com/Klomix/CopyKlom.git
 cd CopyKlom
 mkdir build && cd build
 cmake -DCMAKE_BUILD_TYPE=Release ..
 make
 ./CopyKlom
-\`\`\`
+```
+
 
 ## License
 
