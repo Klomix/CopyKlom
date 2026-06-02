@@ -1,0 +1,688 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>InfoWindow</class>
+ <widget class="QDialog" name="InfoWindow">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>570</width>
+    <height>470</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>О программе CopyKlom</string>
+  </property>
+  <property name="styleSheet">
+   <string notr="true">
+QDialog {
+    background-color: #12161A;
+}
+QTabWidget::pane {
+    background-color: #1A1F24;
+    border: 1px solid #2A323D;
+    border-radius: 8px;
+}
+QTabBar::tab {
+    background-color: #1A1F24;
+    color: #ffffff;
+    padding: 8px 16px;
+    margin-right: 4px;
+    border-top-left-radius: 6px;
+    border-top-right-radius: 6px;
+}
+QTabBar::tab:selected {
+    background-color: #F1C40F;
+    color: #12161A;
+    font-weight: bold;
+}
+QTabBar::tab:hover:!selected {
+    background-color: #222930;
+}
+QLabel {
+    color: #e0e0e0;
+    font-family: 'Segoe UI', sans-serif;
+}
+QLabel.title {
+    color: #F1C40F;
+    font-size: 18px;
+    font-weight: bold;
+    margin-top: 10px;
+    margin-bottom: 5px;
+}
+QLabel.content {
+    font-size: 12px;
+    margin-left: 15px;
+    margin-bottom: 8px;
+    word-wrap: true;
+}
+QScrollArea {
+    border: none;
+    background-color: transparent;
+}
+QPushButton {
+    background-color: #F1C40F;
+    color: #12161A;
+    border: none;
+    border-radius: 6px;
+    padding: 8px 16px;
+    font-weight: bold;
+    min-width: 100px;
+}
+QPushButton:hover {
+    background-color: #e0b000;
+}
+   </string>
+  </property>
+  <layout class="QVBoxLayout" name="verticalLayout">
+   <item>
+    <widget class="QTabWidget" name="tabWidget">
+     <property name="currentIndex">
+      <number>0</number>
+     </property>
+
+     <!-- Вкладка 1: Основное -->
+     <widget class="QWidget" name="tab_main">
+      <attribute name="title">
+       <string>Основное</string>
+      </attribute>
+      <layout class="QVBoxLayout" name="verticalLayout_2">
+       <item>
+        <widget class="QLabel" name="labelTitle">
+         <property name="text">
+          <string>CopyKlom</string>
+         </property>
+         <property name="alignment">
+          <set>Qt::AlignCenter</set>
+         </property>
+         <property name="styleSheet">
+          <string notr="true">font-size: 28px; font-weight: bold; color: #F1C40F; margin: 20px;</string>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QLabel" name="labelVersion">
+         <property name="text">
+          <string>Версия 3.0 | Утилита резервного копирования для Linux</string>
+         </property>
+         <property name="alignment">
+          <set>Qt::AlignCenter</set>
+         </property>
+         <property name="styleSheet">
+          <string notr="true">color: #7F8C8D; margin-bottom: 20px;</string>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QScrollArea" name="scrollArea">
+         <property name="widgetResizable">
+          <bool>true</bool>
+         </property>
+         <widget class="QWidget" name="scrollAreaWidgetContents">
+          <layout class="QVBoxLayout" name="verticalLayout_main">
+           <item>
+            <widget class="QLabel" name="labelDesc">
+             <property name="text">
+              <string>CopyKlom — мощный инструмент для автоматизированного резервного копирования данных и системных снимков с поддержкой инкрементальных и дифференциальных бэкапов.</string>
+             </property>
+             <property name="wordWrap">
+              <bool>true</bool>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QLabel" name="labelFeaturesTitle">
+             <property name="text">
+              <string>Основные возможности:</string>
+             </property>
+             <property name="styleSheet">
+              <string notr="true">color: #F1C40F; font-weight: bold; margin-top: 15px;</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QLabel" name="labelFeatures">
+             <property name="text">
+              <string>• Три режима бэкапа: полный, инкрементальный, дифференциальный
+• Поддержка множественных источников и назначений
+• Создание сжатых архивов (.tar.gz)
+• Полное резервное копирование системы (требуются root-права)
+• Планирование задач через cron с визуальным управлением
+• Режим файлов вместо папок для точечного копирования
+• Автоматическое удаление старых бэкапов
+• Экономия места через жёсткие ссылки (hard links)</string>
+             </property>
+             <property name="wordWrap">
+              <bool>true</bool>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QLabel" name="labelRequirementsTitle">
+             <property name="text">
+              <string>Системные требования:</string>
+             </property>
+             <property name="styleSheet">
+              <string notr="true">color: #F1C40F; font-weight: bold; margin-top: 15px;</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QLabel" name="labelRequirements">
+             <property name="text">
+              <string>• ОС: Linux (Arch Linux / Ubuntu / Debian)
+• Пакеты: cp, tar, cronie, rsync (для инкрементальных бэкапов)
+• Qt версии 5.12 или выше</string>
+             </property>
+             <property name="wordWrap">
+              <bool>true</bool>
+             </property>
+            </widget>
+           </item>
+          </layout>
+         </widget>
+        </widget>
+       </item>
+      </layout>
+     </widget>
+
+     <!-- Вкладка 2: Режимы бэкапа -->
+     <widget class="QWidget" name="tab_modes">
+      <attribute name="title">
+       <string>Режимы бэкапа</string>
+      </attribute>
+      <layout class="QVBoxLayout" name="verticalLayout_3">
+       <item>
+        <widget class="QScrollArea" name="scrollArea_2">
+         <property name="widgetResizable">
+          <bool>true</bool>
+         </property>
+         <widget class="QWidget" name="scrollAreaWidgetContents_2">
+          <layout class="QVBoxLayout" name="verticalLayout_modes">
+           <item>
+            <widget class="QLabel" name="labelMode1Title">
+             <property name="text">
+              <string>1. Полный бэкап</string>
+             </property>
+             <property name="styleSheet">
+              <string notr="true">color: #F1C40F; font-weight: bold; font-size: 14px;</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QLabel" name="labelMode1Desc">
+             <property name="text">
+              <string>Копирует ВСЕ файлы заново при каждом запуске. Каждая копия полностью независима и может быть удалена без влияния на остальные.</string>
+             </property>
+             <property name="wordWrap">
+              <bool>true</bool>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QLabel" name="labelMode1Sub">
+             <property name="text">
+              <string>• Подходит для небольших объёмов данных
+• Можно создавать архивы .tar.gz
+• Не требует rsync
+• Занимает больше всего места</string>
+             </property>
+             <property name="wordWrap">
+              <bool>true</bool>
+             </property>
+             <property name="styleSheet">
+              <string notr="true">margin-left: 15px; font-size: 11px;</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QLabel" name="labelMode2Title">
+             <property name="text">
+              <string>2. Инкрементальный бэкап</string>
+             </property>
+             <property name="styleSheet">
+              <string notr="true">color: #F1C40F; font-weight: bold; font-size: 14px; margin-top: 15px;</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QLabel" name="labelMode2Desc">
+             <property name="text">
+              <string>Копирует ТОЛЬКО файлы, изменившиеся с момента ЛЮБОГО предыдущего бэкапа. Неизменённые файлы представлены жёсткими ссылками и не занимают дополнительного места.</string>
+             </property>
+             <property name="wordWrap">
+              <bool>true</bool>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QLabel" name="labelMode2Sub">
+             <property name="text">
+              <string>• Максимальная экономия места
+• Для восстановления нужны ВСЕ промежуточные копии
+• Требуется rsync
+• Идеально для ежедневных бэкапов</string>
+             </property>
+             <property name="wordWrap">
+              <bool>true</bool>
+             </property>
+             <property name="styleSheet">
+              <string notr="true">margin-left: 15px; font-size: 11px;</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QLabel" name="labelMode3Title">
+             <property name="text">
+              <string>3. Дифференциальный бэкап</string>
+             </property>
+             <property name="styleSheet">
+              <string notr="true">color: #F1C40F; font-weight: bold; font-size: 14px; margin-top: 15px;</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QLabel" name="labelMode3Desc">
+             <property name="text">
+              <string>Копирует все файлы, изменившиеся с момента ПОСЛЕДНЕГО ПОЛНОГО бэкапа. Компромисс между полным и инкрементальным.</string>
+             </property>
+             <property name="wordWrap">
+              <bool>true</bool>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QLabel" name="labelMode3Sub">
+             <property name="text">
+              <string>• Для восстановления нужен только последний дифф. + полный
+• Занимает больше места, чем инкрементальный
+• Быстрее восстановление, чем у инкрементального
+• Требуется rsync</string>
+             </property>
+             <property name="wordWrap">
+              <bool>true</bool>
+             </property>
+             <property name="styleSheet">
+              <string notr="true">margin-left: 15px; font-size: 11px;</string>
+             </property>
+            </widget>
+           </item>
+          </layout>
+         </widget>
+        </widget>
+       </item>
+      </layout>
+     </widget>
+
+     <!-- Вкладка 3: Параметры копирования -->
+     <widget class="QWidget" name="tab_params">
+      <attribute name="title">
+       <string>Параметры копирования</string>
+      </attribute>
+      <layout class="QVBoxLayout" name="verticalLayout_4">
+       <item>
+        <widget class="QScrollArea" name="scrollArea_3">
+         <property name="widgetResizable">
+          <bool>true</bool>
+         </property>
+         <widget class="QWidget" name="scrollAreaWidgetContents_3">
+          <layout class="QVBoxLayout" name="verticalLayout_params">
+           <item>
+            <widget class="QLabel" name="labelCpDesc">
+             <property name="text">
+              <string>В программе используются стандартные флаги утилиты cp для точного управления процессом (только в полном режиме):</string>
+             </property>
+             <property name="wordWrap">
+              <bool>true</bool>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QLabel" name="labelFlagP">
+             <property name="text">
+              <string>-p (Preserve)</string>
+             </property>
+             <property name="styleSheet">
+              <string notr="true">color: #F1C40F; font-weight: bold; margin-top: 10px;</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QLabel" name="labelFlagPDesc">
+             <property name="text">
+              <string>Сохраняет атрибуты файлов, включая владельца, права доступа (chmod) и временные метки.</string>
+             </property>
+             <property name="wordWrap">
+              <bool>true</bool>
+             </property>
+             <property name="styleSheet">
+              <string notr="true">margin-left: 15px;</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QLabel" name="labelFlagF">
+             <property name="text">
+              <string>-f (Force)</string>
+             </property>
+             <property name="styleSheet">
+              <string notr="true">color: #F1C40F; font-weight: bold; margin-top: 10px;</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QLabel" name="labelFlagFDesc">
+             <property name="text">
+              <string>Принудительная перезапись существующих файлов в целевой директории.</string>
+             </property>
+             <property name="wordWrap">
+              <bool>true</bool>
+             </property>
+             <property name="styleSheet">
+              <string notr="true">margin-left: 15px;</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QLabel" name="labelFlagU">
+             <property name="text">
+              <string>-u (Update)</string>
+             </property>
+             <property name="styleSheet">
+              <string notr="true">color: #F1C40F; font-weight: bold; margin-top: 10px;</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QLabel" name="labelFlagUDesc">
+             <property name="text">
+              <string>Копирует только те файлы, которые новее или отсутствуют в целевой папке. Рекомендуется для регулярных бэкапов для экономии времени.</string>
+             </property>
+             <property name="wordWrap">
+              <bool>true</bool>
+             </property>
+             <property name="styleSheet">
+              <string notr="true">margin-left: 15px; margin-bottom: 15px;</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QLabel" name="labelKeepTitle">
+             <property name="text">
+              <string>Параметр "Хранить"</string>
+             </property>
+             <property name="styleSheet">
+              <string notr="true">color: #F1C40F; font-weight: bold; font-size: 14px; margin-top: 10px;</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QLabel" name="labelKeepDesc">
+             <property name="text">
+              <string>Ограничивает количество хранимых бэкапов. При создании новой копии самая старая автоматически удаляется, если превышен лимит. Значение 0 отключает автоудаление.</string>
+             </property>
+             <property name="wordWrap">
+              <bool>true</bool>
+             </property>
+             <property name="styleSheet">
+              <string notr="true">margin-left: 15px;</string>
+             </property>
+            </widget>
+           </item>
+          </layout>
+         </widget>
+        </widget>
+       </item>
+      </layout>
+     </widget>
+
+     <!-- Вкладка 4: Планировщик -->
+     <widget class="QWidget" name="tab_cron">
+      <attribute name="title">
+       <string>Планировщик</string>
+      </attribute>
+      <layout class="QVBoxLayout" name="verticalLayout_5">
+       <item>
+        <widget class="QScrollArea" name="scrollArea_4">
+         <property name="widgetResizable">
+          <bool>true</bool>
+         </property>
+         <widget class="QWidget" name="scrollAreaWidgetContents_4">
+          <layout class="QVBoxLayout" name="verticalLayout_cron">
+           <item>
+            <widget class="QLabel" name="labelCronHow">
+             <property name="text">
+              <string>Как это работает</string>
+             </property>
+             <property name="styleSheet">
+              <string notr="true">color: #F1C40F; font-weight: bold; font-size: 14px;</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QLabel" name="labelCronHowDesc">
+             <property name="text">
+              <string>CopyKlom использует системный планировщик cronie для автоматизации бэкапов. Каждая созданная задача получает уникальный идентификатор (UUID).</string>
+             </property>
+             <property name="wordWrap">
+              <bool>true</bool>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QLabel" name="labelCronManage">
+             <property name="text">
+              <string>Управление задачами</string>
+             </property>
+             <property name="styleSheet">
+              <string notr="true">color: #F1C40F; font-weight: bold; font-size: 14px; margin-top: 15px;</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QLabel" name="labelCronManageDesc">
+             <property name="text">
+              <string>• Просмотр: Все активные задачи отображаются в списке "Менеджер задач Cron"
+• Удаление: Можно удалить выбранную задачу или все задачи CopyKlom разом
+• Редактирование: Используйте кнопку "Открыть crontab -e" для ручного редактирования</string>
+             </property>
+             <property name="wordWrap">
+              <bool>true</bool>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QLabel" name="labelCronModes">
+             <property name="text">
+              <string>Режимы запуска</string>
+             </property>
+             <property name="styleSheet">
+              <string notr="true">color: #F1C40F; font-weight: bold; font-size: 14px; margin-top: 15px;</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QLabel" name="labelCronModesDesc">
+             <property name="text">
+              <string>• Однократно: Запуск в указанную дату и время
+• Ежедневно: Запуск каждый день в указанное время</string>
+             </property>
+             <property name="wordWrap">
+              <bool>true</bool>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QLabel" name="labelCronNote">
+             <property name="text">
+              <string>Примечание: Cron-задачи выполняются в полном режиме. Для инкрементальных/дифференциальных бэкапов по расписанию настройте cron вручную.</string>
+             </property>
+             <property name="wordWrap">
+              <bool>true</bool>
+             </property>
+             <property name="styleSheet">
+              <string notr="true">margin-top: 10px; color: #e67e22; font-style: italic;</string>
+             </property>
+            </widget>
+           </item>
+          </layout>
+         </widget>
+        </widget>
+       </item>
+      </layout>
+     </widget>
+
+     <!-- Вкладка 5: Безопасность -->
+     <widget class="QWidget" name="tab_safety">
+      <attribute name="title">
+       <string>Безопасность</string>
+      </attribute>
+      <layout class="QVBoxLayout" name="verticalLayout_6">
+       <item>
+        <widget class="QScrollArea" name="scrollArea_5">
+         <property name="widgetResizable">
+          <bool>true</bool>
+         </property>
+         <widget class="QWidget" name="scrollAreaWidgetContents_5">
+          <layout class="QVBoxLayout" name="verticalLayout_safety">
+           <item>
+            <widget class="QLabel" name="labelStopTitle">
+             <property name="text">
+              <string>Экстренная остановка</string>
+             </property>
+             <property name="styleSheet">
+              <string notr="true">color: #F1C40F; font-weight: bold; font-size: 14px;</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QLabel" name="labelStopDesc">
+             <property name="text">
+              <string>Если процесс копирования выполняется слишком долго или вы ошиблись с выбором директорий, используйте кнопку "ОСТАНОВИТЬ" в главном окне. Система безопасно прерывает выполнение текущей команды, завершает дочерние процессы и очищает очередь задач.</string>
+             </property>
+             <property name="wordWrap">
+              <bool>true</bool>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QLabel" name="labelSpaceTitle">
+             <property name="text">
+              <string>Проверка места на диске</string>
+             </property>
+             <property name="styleSheet">
+              <string notr="true">color: #F1C40F; font-weight: bold; font-size: 14px; margin-top: 15px;</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QLabel" name="labelSpaceDesc">
+             <property name="text">
+              <string>Перед началом копирования программа автоматически проверяет доступное место на всех выбранных дисках назначения. Если места недостаточно, бэкап не начнется.</string>
+             </property>
+             <property name="wordWrap">
+              <bool>true</bool>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QLabel" name="labelHardLinksTitle">
+             <property name="text">
+              <string>Экономия места (hard links)</string>
+             </property>
+             <property name="styleSheet">
+              <string notr="true">color: #F1C40F; font-weight: bold; font-size: 14px; margin-top: 15px;</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QLabel" name="labelHardLinksDesc">
+             <property name="text">
+              <string>В инкрементальном и дифференциальном режимах используется технология жёстких ссылок (hard links). Неизменённые файлы не копируются физически — вместо этого создаётся ссылка на уже существующий файл. Это позволяет хранить множество версий бэкапа, занимая минимум дискового пространства.</string>
+             </property>
+             <property name="wordWrap">
+              <bool>true</bool>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QLabel" name="labelTipsTitle">
+             <property name="text">
+              <string>Советы по безопасности</string>
+             </property>
+             <property name="styleSheet">
+              <string notr="true">color: #F1C40F; font-weight: bold; font-size: 14px; margin-top: 15px;</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QLabel" name="labelTipsDesc">
+             <property name="text">
+              <string>• Храните бэкапы на отдельном физическом диске
+• Периодически проверяйте целостность архивов
+• Для важных данных используйте несколько назначений одновременно
+• Системный бэкап всегда выполняйте с достаточным объемом свободного места
+• Не удаляйте старые полные бэкапы, если от них зависят инкрементальные/дифференциальные копии</string>
+             </property>
+             <property name="wordWrap">
+              <bool>true</bool>
+             </property>
+            </widget>
+           </item>
+          </layout>
+         </widget>
+        </widget>
+       </item>
+      </layout>
+     </widget>
+    </widget>
+   </item>
+   <item>
+    <layout class="QHBoxLayout" name="horizontalLayout">
+     <item>
+      <spacer name="horizontalSpacer">
+       <property name="orientation">
+        <enum>Qt::Horizontal</enum>
+       </property>
+       <property name="sizeHint" stdset="0">
+        <size>
+         <width>40</width>
+         <height>20</height>
+        </size>
+       </property>
+      </spacer>
+     </item>
+     <item>
+      <widget class="QPushButton" name="btnClose">
+       <property name="text">
+        <string>Закрыть</string>
+       </property>
+       <property name="default">
+        <bool>true</bool>
+       </property>
+      </widget>
+     </item>
+    </layout>
+   </item>
+  </layout>
+ </widget>
+ <resources/>
+ <connections>
+  <connection>
+   <sender>btnClose</sender>
+   <signal>clicked()</signal>
+   <receiver>InfoWindow</receiver>
+   <slot>accept()</slot>
+   <hints>
+    <hint type="sourcelabel">
+     <x>542</x>
+     <y>471</y>
+    </hint>
+    <hint type="destinationlabel">
+     <x>299</x>
+     <y>249</y>
+    </hint>
+   </hints>
+  </connection>
+ </connections>
+</ui>

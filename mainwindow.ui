@@ -1,0 +1,622 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>MainWindow</class>
+ <widget class="QMainWindow" name="MainWindow">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>1000</width>
+    <height>680</height>
+   </rect>
+  </property>
+  <property name="minimumSize">
+   <size>
+    <width>1000</width>
+    <height>680</height>
+   </size>
+  </property>
+  <property name="maximumSize">
+   <size>
+    <width>1000</width>
+    <height>680</height>
+   </size>
+  </property>
+  <property name="windowTitle">
+   <string>CopyKlom - Утилита Резервного Копирования</string>
+  </property>
+  <property name="styleSheet">
+   <string notr="true">
+QMainWindow { background-color: #12161A; }
+QLabel { color: #ffffff; font-family: 'Segoe UI', sans-serif; }
+QPushButton { background-color: #1A1F24; color: #ffffff; border: 1px solid #2A323D; border-radius: 6px; padding: 5px; font-family: 'Segoe UI', sans-serif; }
+QPushButton:hover { background-color: #222930; border-color: #F1C40F; color: #F1C40F; }
+QPushButton:pressed { background-color: #12161A; }
+QPushButton:disabled { color: #555c64; border-color: #1f252e; }
+QListWidget { background-color: #1A1F24; color: #ffffff; border: 1px solid #2A323D; border-radius: 6px; padding: 5px; font-size: 12px; }
+QListWidget::item { color: #ffffff; padding: 3px; border-bottom: 1px solid #12161A; }
+QListWidget::item:hover { background-color: #222930; }
+QListWidget::item:selected { background-color: #F1C40F; color: #12161A; font-weight: bold; }
+QTextEdit { background-color: #12161A; color: #F1C40F; border: 1px solid #2A323D; border-radius: 6px; font-family: 'Consolas', monospace; font-size: 12px; }
+QGroupBox { color: #ffffff; font-weight: bold; border: 1px solid #2A323D; border-radius: 8px; margin-top: 12px; padding-top: 12px; }
+QGroupBox::title { subcontrol-origin: margin; subcontrol-position: top left; left: 10px; padding: 0 3px; }
+QCheckBox { color: #e0e0e0; font-family: 'Segoe UI', sans-serif; }
+QDateTimeEdit { background-color: #1A1F24; color: #ffffff; border: 1px solid #2A323D; border-radius: 4px; padding-left: 5px; }
+QRadioButton { color: #e0e0e0; font-family: 'Segoe UI', sans-serif; }
+QSpinBox { background-color: #1A1F24; color: #ffffff; border: 1px solid #2A323D; border-radius: 4px; padding: 2px; }
+   </string>
+  </property>
+  <widget class="QWidget" name="centralwidget">
+   <widget class="QPushButton" name="btn_info">
+    <property name="geometry">
+     <rect>
+      <x>950</x>
+      <y>20</y>
+      <width>30</width>
+      <height>30</height>
+     </rect>
+    </property>
+    <property name="text">
+     <string/>
+    </property>
+    <property name="icon">
+     <iconset theme="QIcon::ThemeIcon::HelpAbout"/>
+    </property>
+    <property name="iconSize">
+     <size>
+      <width>24</width>
+      <height>24</height>
+     </size>
+    </property>
+   </widget>
+   <widget class="QLabel" name="label_mainTitle">
+    <property name="geometry">
+     <rect>
+      <x>20</x>
+      <y>15</y>
+      <width>400</width>
+      <height>30</height>
+     </rect>
+    </property>
+    <property name="font">
+     <font>
+      <family>Segoe UI</family>
+      <pointsize>-1</pointsize>
+      <bold>true</bold>
+     </font>
+    </property>
+    <property name="styleSheet">
+     <string notr="true">font-size: 18px; font-weight: bold; color: #F1C40F;</string>
+    </property>
+    <property name="text">
+     <string>CopyKlom Backup System</string>
+    </property>
+   </widget>
+   <widget class="QGroupBox" name="groupBox_paths">
+    <property name="geometry">
+     <rect>
+      <x>20</x>
+      <y>60</y>
+      <width>461</width>
+      <height>271</height>
+     </rect>
+    </property>
+    <property name="title">
+     <string> Выбор данных </string>
+    </property>
+    <widget class="QLabel" name="lbl_src">
+     <property name="geometry">
+      <rect>
+       <x>15</x>
+       <y>20</y>
+       <width>150</width>
+       <height>16</height>
+      </rect>
+     </property>
+     <property name="text">
+      <string>Источники бэкапа:</string>
+     </property>
+    </widget>
+    <widget class="QListWidget" name="list_sources">
+     <property name="geometry">
+      <rect>
+       <x>15</x>
+       <y>40</y>
+       <width>310</width>
+       <height>81</height>
+      </rect>
+     </property>
+     <property name="wordWrap">
+      <bool>true</bool>
+     </property>
+    </widget>
+    <widget class="QPushButton" name="btn_addSource">
+     <property name="geometry">
+      <rect>
+       <x>335</x>
+       <y>40</y>
+       <width>111</width>
+       <height>28</height>
+      </rect>
+     </property>
+     <property name="text">
+      <string>+ Добавить</string>
+     </property>
+    </widget>
+    <widget class="QPushButton" name="btn_removeSource">
+     <property name="geometry">
+      <rect>
+       <x>335</x>
+       <y>72</y>
+       <width>111</width>
+       <height>28</height>
+      </rect>
+     </property>
+     <property name="text">
+      <string>- Удалить</string>
+     </property>
+    </widget>
+    <widget class="QLabel" name="lbl_dest">
+     <property name="geometry">
+      <rect>
+       <x>15</x>
+       <y>131</y>
+       <width>250</width>
+       <height>16</height>
+      </rect>
+     </property>
+     <property name="text">
+      <string>Папки назначения:</string>
+     </property>
+    </widget>
+    <widget class="QListWidget" name="list_dests">
+     <property name="geometry">
+      <rect>
+       <x>15</x>
+       <y>153</y>
+       <width>310</width>
+       <height>81</height>
+      </rect>
+     </property>
+    </widget>
+    <widget class="QPushButton" name="btn_addDest">
+     <property name="geometry">
+      <rect>
+       <x>335</x>
+       <y>153</y>
+       <width>111</width>
+       <height>28</height>
+      </rect>
+     </property>
+     <property name="text">
+      <string>+ Папку</string>
+     </property>
+    </widget>
+    <widget class="QPushButton" name="btn_removeDest">
+     <property name="geometry">
+      <rect>
+       <x>335</x>
+       <y>185</y>
+       <width>111</width>
+       <height>28</height>
+      </rect>
+     </property>
+     <property name="text">
+      <string>- Папку</string>
+     </property>
+    </widget>
+    <widget class="QCheckBox" name="chb_isFileMode">
+     <property name="geometry">
+      <rect>
+       <x>18</x>
+       <y>242</y>
+       <width>140</width>
+       <height>18</height>
+      </rect>
+     </property>
+     <property name="text">
+      <string>Режим файлов</string>
+     </property>
+    </widget>
+    <widget class="QCheckBox" name="chb_archiveMode">
+     <property name="geometry">
+      <rect>
+       <x>180</x>
+       <y>242</y>
+       <width>220</width>
+       <height>18</height>
+      </rect>
+     </property>
+     <property name="text">
+      <string>Сжать в архив (.tar.gz)</string>
+     </property>
+    </widget>
+   </widget>
+   <widget class="QGroupBox" name="groupBox_options">
+    <property name="geometry">
+     <rect>
+      <x>490</x>
+      <y>60</y>
+      <width>491</width>
+      <height>271</height>
+     </rect>
+    </property>
+    <property name="title">
+     <string> Параметры </string>
+    </property>
+    <widget class="QCheckBox" name="chb_overwrite">
+     <property name="geometry">
+      <rect>
+       <x>20</x>
+       <y>25</y>
+       <width>231</width>
+       <height>22</height>
+      </rect>
+     </property>
+     <property name="text">
+      <string>Перезаписывать файлы (-f)</string>
+     </property>
+    </widget>
+    <widget class="QCheckBox" name="chb_updateOnly">
+     <property name="geometry">
+      <rect>
+       <x>20</x>
+       <y>55</y>
+       <width>220</width>
+       <height>22</height>
+      </rect>
+     </property>
+     <property name="text">
+      <string>Обновлять изменившиеся (-u)</string>
+     </property>
+    </widget>
+    <widget class="QCheckBox" name="chb_preserve">
+     <property name="geometry">
+      <rect>
+       <x>250</x>
+       <y>25</y>
+       <width>220</width>
+       <height>22</height>
+      </rect>
+     </property>
+     <property name="text">
+      <string>Сохранять атрибуты (-p)</string>
+     </property>
+    </widget>
+    <widget class="QCheckBox" name="chb_silent">
+     <property name="geometry">
+      <rect>
+       <x>250</x>
+       <y>55</y>
+       <width>220</width>
+       <height>22</height>
+      </rect>
+     </property>
+     <property name="text">
+      <string>Тихий режим</string>
+     </property>
+    </widget>
+    <widget class="QCheckBox" name="chb_systemBackup">
+     <property name="geometry">
+      <rect>
+       <x>20</x>
+       <y>86</y>
+       <width>440</width>
+       <height>22</height>
+      </rect>
+     </property>
+     <property name="styleSheet">
+      <string notr="true">QCheckBox { font-weight: bold; color: #F1C40F; }</string>
+     </property>
+     <property name="text">
+      <string>Бэкап всей системы (ОС)</string>
+     </property>
+    </widget>
+    <widget class="QLabel" name="lbl_backupMode">
+     <property name="geometry">
+      <rect>
+       <x>23</x>
+       <y>114</y>
+       <width>120</width>
+       <height>20</height>
+      </rect>
+     </property>
+     <property name="text">
+      <string>Режим бэкапа:</string>
+     </property>
+    </widget>
+    <widget class="QRadioButton" name="radio_fullMode">
+     <property name="geometry">
+      <rect>
+       <x>23</x>
+       <y>135</y>
+       <width>80</width>
+       <height>22</height>
+      </rect>
+     </property>
+     <property name="text">
+      <string>Полный</string>
+     </property>
+     <property name="checked">
+      <bool>true</bool>
+     </property>
+    </widget>
+    <widget class="QRadioButton" name="radio_incrementalMode">
+     <property name="geometry">
+      <rect>
+       <x>108</x>
+       <y>135</y>
+       <width>161</width>
+       <height>22</height>
+      </rect>
+     </property>
+     <property name="text">
+      <string>Инкрементальный</string>
+     </property>
+    </widget>
+    <widget class="QRadioButton" name="radio_differentialMode">
+     <property name="geometry">
+      <rect>
+       <x>278</x>
+       <y>135</y>
+       <width>181</width>
+       <height>22</height>
+      </rect>
+     </property>
+     <property name="text">
+      <string>Дифференциальный</string>
+     </property>
+    </widget>
+    <widget class="QSpinBox" name="spin_keepIncrements">
+     <property name="enabled">
+      <bool>false</bool>
+     </property>
+     <property name="geometry">
+      <rect>
+       <x>23</x>
+       <y>160</y>
+       <width>131</width>
+       <height>22</height>
+      </rect>
+     </property>
+     <property name="prefix">
+      <string>Хранить: </string>
+     </property>
+     <property name="minimum">
+      <number>0</number>
+     </property>
+     <property name="maximum">
+      <number>99</number>
+     </property>
+     <property name="value">
+      <number>5</number>
+     </property>
+    </widget>
+    <widget class="QFrame" name="frame_cronBlock">
+     <property name="geometry">
+      <rect>
+       <x>15</x>
+       <y>190</y>
+       <width>461</width>
+       <height>71</height>
+      </rect>
+     </property>
+     <property name="styleSheet">
+      <string notr="true">
+QFrame#frame_cronBlock { background-color: #0F1215; border: 1px solid #2A323D; border-radius: 6px; }
+</string>
+     </property>
+     <widget class="QCheckBox" name="chb_cron">
+      <property name="geometry">
+       <rect>
+        <x>15</x>
+        <y>10</y>
+        <width>191</width>
+        <height>22</height>
+       </rect>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">QCheckBox { font-weight: bold; color: #F1C40F; }</string>
+      </property>
+      <property name="text">
+       <string>Включить расписание</string>
+      </property>
+     </widget>
+     <widget class="QCheckBox" name="chb_dailyMode">
+      <property name="geometry">
+       <rect>
+        <x>220</x>
+        <y>10</y>
+        <width>221</width>
+        <height>22</height>
+       </rect>
+      </property>
+      <property name="text">
+       <string>Запускать каждый день</string>
+      </property>
+     </widget>
+     <widget class="QLabel" name="lbl_timeHint">
+      <property name="geometry">
+       <rect>
+        <x>15</x>
+        <y>40</y>
+        <width>161</width>
+        <height>22</height>
+       </rect>
+      </property>
+      <property name="text">
+       <string>Дата и время старта:</string>
+      </property>
+     </widget>
+     <widget class="QDateTimeEdit" name="dateTimeEdit_cron">
+      <property name="geometry">
+       <rect>
+        <x>220</x>
+        <y>38</y>
+        <width>180</width>
+        <height>25</height>
+       </rect>
+      </property>
+      <property name="calendarPopup">
+       <bool>true</bool>
+      </property>
+     </widget>
+    </widget>
+   </widget>
+   <widget class="QGroupBox" name="groupBox_cronManage">
+    <property name="geometry">
+     <rect>
+      <x>20</x>
+      <y>340</y>
+      <width>961</width>
+      <height>121</height>
+     </rect>
+    </property>
+    <property name="title">
+     <string> Менеджер задач Cron </string>
+    </property>
+    <widget class="QListWidget" name="list_cronJobs">
+     <property name="geometry">
+      <rect>
+       <x>15</x>
+       <y>25</y>
+       <width>781</width>
+       <height>81</height>
+      </rect>
+     </property>
+    </widget>
+    <widget class="QPushButton" name="btn_deleteSelectedCron">
+     <property name="geometry">
+      <rect>
+       <x>810</x>
+       <y>25</y>
+       <width>135</width>
+       <height>40</height>
+      </rect>
+     </property>
+     <property name="text">
+      <string>Удалить выбр.</string>
+     </property>
+    </widget>
+    <widget class="QPushButton" name="btn_clearCron">
+     <property name="geometry">
+      <rect>
+       <x>810</x>
+       <y>70</y>
+       <width>135</width>
+       <height>35</height>
+      </rect>
+     </property>
+     <property name="styleSheet">
+      <string notr="true">QPushButton { color: #e74c3c; }</string>
+     </property>
+     <property name="text">
+      <string>Удалить все</string>
+     </property>
+    </widget>
+   </widget>
+   <widget class="QTextEdit" name="textEdit_logConsole">
+    <property name="geometry">
+     <rect>
+      <x>20</x>
+      <y>470</y>
+      <width>961</width>
+      <height>131</height>
+     </rect>
+    </property>
+   </widget>
+   <widget class="QPushButton" name="btn_clear">
+    <property name="geometry">
+     <rect>
+      <x>20</x>
+      <y>620</y>
+      <width>41</width>
+      <height>40</height>
+     </rect>
+    </property>
+    <property name="text">
+     <string/>
+    </property>
+    <property name="icon">
+     <iconset theme="QIcon::ThemeIcon::SystemReboot"/>
+    </property>
+    <property name="iconSize">
+     <size>
+      <width>26</width>
+      <height>26</height>
+     </size>
+    </property>
+   </widget>
+   <widget class="QPushButton" name="btn_openCron">
+    <property name="geometry">
+     <rect>
+      <x>80</x>
+      <y>620</y>
+      <width>161</width>
+      <height>40</height>
+     </rect>
+    </property>
+    <property name="text">
+     <string>Открыть crontab -e</string>
+    </property>
+   </widget>
+   <widget class="QLabel" name="lbl_status">
+    <property name="geometry">
+     <rect>
+      <x>250</x>
+      <y>620</y>
+      <width>200</width>
+      <height>40</height>
+     </rect>
+    </property>
+    <property name="text">
+     <string>Статус: Ожидание</string>
+    </property>
+   </widget>
+   <widget class="QPushButton" name="btn_stopBackup">
+    <property name="geometry">
+     <rect>
+      <x>517</x>
+      <y>620</y>
+      <width>130</width>
+      <height>40</height>
+     </rect>
+    </property>
+    <property name="styleSheet">
+     <string notr="true">QPushButton { color: #e74c3c; font-weight: bold; border-color: #e74c3c; }</string>
+    </property>
+    <property name="text">
+     <string>ОСТАНОВИТЬ</string>
+    </property>
+   </widget>
+   <widget class="QPushButton" name="btn_restoreBackup">
+    <property name="geometry">
+     <rect>
+      <x>657</x>
+      <y>620</y>
+      <width>145</width>
+      <height>40</height>
+     </rect>
+    </property>
+    <property name="text">
+     <string>ВОССТАНОВИТЬ</string>
+    </property>
+   </widget>
+   <widget class="QPushButton" name="btn_startBackup">
+    <property name="geometry">
+     <rect>
+      <x>809</x>
+      <y>620</y>
+      <width>171</width>
+      <height>40</height>
+     </rect>
+    </property>
+    <property name="text">
+     <string>ВЫПОЛНИТЬ БЭКАП</string>
+    </property>
+   </widget>
+  </widget>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>

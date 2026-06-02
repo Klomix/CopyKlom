@@ -1,0 +1,14 @@
+build/
+*.o
+*.so
+*.a
+*.exe
+moc_*
+*.user
+*.user.*
+CMakeCache.txt
+CMakeFiles/
+Makefile
+cmake_install.cmake
+*.AppImage
+.DS_Store
